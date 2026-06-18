@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editable User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ff6a00",
+              "secondary": "#1F3A5F",
+              "background-light": "#FFFFFF",
+              "background-dark": "#121212", 
+              "card": "#F5F7FA",
+              "card-dark": "#1E1E1E",
+              "text-light": "#1F3A5F",
+              "text-dark": "#F5F7FA",
+              "subtext-light": "#6b7280",
+              "subtext-dark": "#9ca3af",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151"
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+                'soft': '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-secondary p-4 justify-between sticky top-0 z-10">
+<div class="flex size-10 shrink-0 items-center justify-center text-white">
+<button onclick="window.location.href='Myprofile_seeker.html'" class="flex size-10 items-center justify-center text-foreground-light dark:text-foreground-dark cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</button>
+</div>
+<h1 class="text-white text-xl font-bold leading-tight">My Profile</h1>
+<div class="flex w-10 items-center justify-end">
+
+</div>
+</div>
+<div class="flex flex-col p-6 space-y-6">
+<!-- Profile Header -->
+<div class="flex w-full flex-col gap-4 items-center">
+<div class="relative">
+  <div id="avatar"
+  class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 ring-4 ring-white dark:ring-background-dark shadow-soft">
+</div>
+</div>
+
+<button id="changePhotoBtn" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-transparent text-primary text-base font-bold">
+  <span class="truncate">Change Photo</span>
+</button>
+
+<input type="file" id="photoInput" accept="image/*" class="hidden"/>
+<div class="flex flex-col items-center justify-center -mt-2">
+</div>
+</div>
+<!-- Personal Information Card -->
+<div class="bg-card dark:bg-card-dark rounded-xl shadow-soft p-5 space-y-4">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight">Personal Information</h3>
+<div class="space-y-4">
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Full name</p>
+<input id="fullName" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 placeholder:text-subtext-light/70 px-4 text-base font-normal"/>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Phone number</p>
+<input id="phone" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 placeholder:text-subtext-light/70 px-4 text-base font-normal"/>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Email</p>
+<input id="email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 placeholder:text-subtext-light/70 px-4 text-base font-normal"/>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Gender</p>
+<select 
+  id="gender"
+  class="form-select flex w-full h-12 px-4 rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark"
+>
+  <option value="">Select Gender</option>
+  <option value="male">male</option>
+  <option value="female">female</option>
+</select>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Date of Birth</p>
+<input 
+  id="birthdate"
+  type="date"
+  class="form-input flex w-full min-w-0 flex-1 rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark h-12 px-4 text-base"
+/>
+</label>
+</div>
+</div>
+<!-- Role-Based Information Card (Job Seeker) -->
+<div class="bg-card dark:bg-card-dark rounded-xl shadow-soft p-5 space-y-4">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight">Job Preferences</h3>
+<div class="space-y-4">
+<label class="flex flex-col w-full">
+<p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Skills</p>
+<div id="skillsContainer" class="flex flex-wrap gap-2 mb-6">
+  <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Customer Service Mindset">Customer
+          Service Mindset</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Problem Solving">Problem Solving
+        </span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Time Management">Time Management</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Machine Operation">Machine Operation</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer"
+          data-skill="Quality Control">Quality Control</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Safety Awareness">Safety Awareness</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Route Planning">Route Planning</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Vehicle Maintenance">Vehicle Maintenance</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Punctuality">Punctuality</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Document Management">Document Management</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Communication Skills">Communication Skills</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Basic Computer Skills">Basic Computer Skills</span>
+        
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer"
+          data-skill="Negotiation">Negotiation</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer"
+          data-skill="Persuasion">Persuasion</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Relationship Building">Relationship Building</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Programming Basics">Programming Basics</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="System Troubleshooting">System Troubleshooting</span>
+        <span class="skill selectable border rounded-full px-4 py-2 cursor-pointer" data-skill="Database Management">Database Management</span>
+</div>
+
+</label>
+<!-- Availability -->
+<div class="bg-card dark:bg-card-dark rounded-xl shadow-soft p-5 space-y-4">
+  <p class="text-subtext-light dark:text-subtext-dark text-sm font-medium pb-2">Availability</p>
+
+  <div class="grid grid-cols-4 gap-2 text-center mt-4 text-sm">
+    <div></div>
+    <div>Morning</div>
+    <div>Afternoon</div>
+    <div>Evening</div>
+
+    <!-- DAYS -->
+    <script>
+      const days = ["mon","tue","wed","thu","fri","sat","sun"];
+      const dayNames = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+      const times = ["morning","afternoon","evening"];
+
+      document.write(days.map((d,i)=>`
+        <div class="font-semibold">${dayNames[i]}</div>
+        ${times.map(t=>`
+          <button class="availability border rounded-lg h-12"
+            data-day="${d}" data-time="${t}"></button>
+        `).join("")}
+      `).join(""));
+    </script>
+  </div>
+</div>
+
+</div>
+</div>
+<!-- Security Section Card -->
+<div class="bg-card dark:bg-card-dark rounded-xl shadow-soft p-5 space-y-4">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight">Security</h3>
+<div class="flex flex-col space-y-2">
+<button class="flex items-center justify-between w-full p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="text-text-light dark:text-text-dark font-medium">Change Password</span>
+<span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">arrow_forward_ios</span>
+</button>
+<div class="flex items-center justify-between w-full p-3">
+<span class="text-text-light dark:text-text-dark font-medium">Enable Two-Factor Authentication</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle"></label>
+</div>
+<style>
+                           .toggle-checkbox:checked { right: 0; border-color: #ff6a00; }
+                           .toggle-checkbox:checked + .toggle-label { background-color: #ff6a00; }
+                       </style>
+</div>
+<div class="pt-2">
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-4 space-y-3">
+<button class="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-4 bg-primary text-white text-lg font-bold shadow-soft">
+<span class="truncate">Save Changes</span>
+</button>
+<button onclick="window.location.href='Myprofile_seeker.html'" class="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-4 bg-card dark:bg-card-dark text-text-light dark:text-text-dark text-lg font-bold shadow-soft">
+<span class="truncate">Cancel</span>
+</button>
+</div>
+</div>
+</div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm"
+
+const supabase = createClient(
+  "https://ispbevvwwggbktfczmui.supabase.co",
+  "sb_publishable_5pnSaiKllm-q7UNMe5r7pw_n4Qu-AJ7"
+);
+
+let selectedSkills = [];
+let availability = {}; // ✅ FIX เป็น object
+
+// ================= LOAD =================
+async function loadProfile() {
+  const { data: { user } } = await supabase.auth.getUser();
+
+  const { data } = await supabase
+    .from("profiles")
+    .select(`*, job_seekers(*)`)
+    .eq("id", user.id)
+    .single();
+
+  const job = data.job_seekers?.[0];
+ 
+  // 3. ใส่ข้อมูลลงหน้าเว็บ
+  const avatarDiv = document.getElementById("avatar");
+
+if (data.avatar_url) {
+  avatarDiv.style.backgroundImage = `url('${data.avatar_url}')`;
+} else {
+  avatarDiv.style.backgroundImage = `url('https://via.placeholder.com/150')`;
+}
+
+
+  // basic
+  document.getElementById("fullName").value =
+    (data.first_name || "") + " " + (data.last_name || "");
+  document.getElementById("phone").value = data.phone_number || "";
+  document.getElementById("email").value = data.email;
+
+  const gender = (job?.gender || "").toLowerCase();
+document.getElementById("gender").value = gender;
+  document.getElementById("birthdate").value = job?.birth_date || "";
+
+  // skills
+  selectedSkills = job?.skills || [];
+  document.querySelectorAll(".skill").forEach(el => {
+    if (selectedSkills.includes(el.dataset.skill)) {
+      el.classList.add("bg-primary", "text-white");
+    }
+  });
+
+  // availability
+  availability = job?.availability || {};
+
+  document.querySelectorAll(".availability").forEach(btn => {
+    const day = btn.dataset.day;
+    const time = btn.dataset.time;
+
+    if (availability[day]?.includes(time)) {
+      btn.classList.add("bg-primary");
+    }
+  });
+}
+
+// ================= SKILL =================
+document.querySelectorAll(".skill").forEach(el => {
+  el.addEventListener("click", () => {
+    const skill = el.dataset.skill;
+
+    if (selectedSkills.includes(skill)) {
+      selectedSkills = selectedSkills.filter(s => s !== skill);
+      el.classList.remove("bg-primary", "text-white");
+    } else {
+      selectedSkills.push(skill);
+      el.classList.add("bg-primary", "text-white");
+    }
+  });
+});
+
+// ================= AVAILABILITY =================
+document.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("availability")) return;
+
+  const btn = e.target;
+  const day = btn.dataset.day;
+  const time = btn.dataset.time;
+
+  if (!availability[day]) {
+    availability[day] = [];
+  }
+
+  if (availability[day].includes(time)) {
+    availability[day] = availability[day].filter(t => t !== time);
+    btn.classList.remove("bg-primary");
+  } else {
+    availability[day].push(time);
+    btn.classList.add("bg-primary");
+  }
+});
+
+// ================= SAVE =================
+window.saveProfile = async function () {
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  const fullName = document.getElementById("fullName").value.split(" ");
+  const firstName = fullName[0];
+  const lastName = fullName.slice(1).join(" ");
+
+  // profiles
+  await supabase.from("profiles").update({
+    first_name: firstName,
+    last_name: lastName,
+    phone_number: document.getElementById("phone").value
+  }).eq("id", user.id);
+
+  // job_seekers (ใช้ upsert)
+  await supabase.from("job_seekers").upsert({
+    user_id: user.id,
+    gender: document.getElementById("gender").value,
+    birth_date: document.getElementById("birthdate").value,
+    skills: selectedSkills,
+    availability: availability,
+    updated_at: new Date()
+  }, { onConflict: "user_id" });
+
+  alert("Saved!");
+  window.location.href = "Myprofile_seeker.html";
+};
+const avatarDiv = document.getElementById("avatar");
+const photoInput = document.getElementById("photoInput");
+const changePhotoBtn = document.getElementById("changePhotoBtn");
+
+// เปิด file selector
+changePhotoBtn.addEventListener("click", () => {
+  photoInput.click();
+});
+photoInput.addEventListener("change", async () => {
+  const file = photoInput.files[0];
+  if (!file) return;
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    console.error("No logged-in user:", userError);
+    alert("You must be logged in to change photo.");
+    return;
+  }
+
+  const fileExtension = file.name.split('.').pop();
+  const filePath = `${user.id}/avatar.${fileExtension}`; // path ใหม่: userId/avatar.ext
+
+  try {
+    // 🔹 ดึงไฟล์เก่า
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("avatar_url")
+      .eq("id", user.id)
+      .single();
+    if (profileError) throw profileError;
+
+    // ลบไฟล์เก่า (ถ้ามี)
+    const oldPath = profile?.avatar_url;
+    if (oldPath) {
+      const { error: removeError } = await supabase
+        .storage.from("profile-avatars")
+        .remove([oldPath]);
+      if (removeError) console.warn("Old avatar not removed:", removeError.message);
+    }
+
+    // 🔹 Upload ใหม่ (ใช้ upsert: true)
+    const { error: uploadError } = await supabase
+      .storage
+      .from("profile-avatars")
+      .upload(filePath, file, { upsert: true });
+
+    if (uploadError) throw uploadError;
+
+    // 🔹 Get public URL
+    const { data: urlData } = supabase
+      .storage
+      .from("profile-avatars")
+      .getPublicUrl(filePath);
+
+    // 🔹 Update DB (เก็บเป็น path ไม่ใช่ full URL)
+    const { error: dbError } = await supabase
+      .from("profiles")
+      .update({ avatar_url: filePath })
+      .eq("id", user.id);
+    if (dbError) throw dbError;
+
+    // 🔹 Update preview
+    avatarDiv.style.backgroundImage = `url('${urlData.publicUrl}')`;
+
+    alert("Profile photo updated!");
+  } catch (err) {
+    console.error("Avatar upload failed:", err);
+    alert("Failed to update profile photo. Check console for details.");
+  }
+});
+
+// bind button
+document.querySelector("button.bg-primary").onclick = saveProfile;
+
+// init
+loadProfile();
+</script>
+</body></html>
